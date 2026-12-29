@@ -303,7 +303,7 @@ Contributions, suggestions, and feedback are welcome!
 
 ## 👨‍💻 Author
 
-**Sufiyan**
+**Sufiyan Khan**
 
 Full-Stack Developer | AI & Multi-Agent Systems Enthusiast
 
