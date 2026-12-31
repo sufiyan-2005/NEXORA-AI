@@ -137,6 +137,7 @@ jobs:
         working-directory: frontend
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_SERVER_URL: https://d303qt403sczal.cloudfront.net
         run: |
           npm ci
           npm run build
