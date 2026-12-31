@@ -15,7 +15,7 @@ function Nav() {
                 <div className='text-[14px] font-semibold text-slate-100 tracking-tight'>
                     {selectedConversation?.title || "New Chat"}
                 </div>
-                <diV className='text-[10px] font-medium text-slate-600 bg-white/[0.04] border broder-white/[0.06] px-2 py-0.5 rounded-full'>
+                <diV className='text-[10px] font-medium text-slate-500 bg-white/[0.05] border broder-white/[0.06] px-2 py-0.5 rounded-full'>
                     {messages?.length} Messages
                 </diV>
             </div>}
