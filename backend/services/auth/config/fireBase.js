@@ -1,9 +1,22 @@
-import { cert, initializeApp } from "firebase-admin";
+import { cert, getApps, initializeApp } from "firebase-admin/app";
 
-const serviceAccount = JSON.parse(
-  process.env.FIREBASE_SERVICE_ACCOUNT
-);
+function loadServiceAccount() {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT?.trim();
+  if (!raw) {
+    throw new Error("Missing FIREBASE_SERVICE_ACCOUNT environment variable");
+  }
 
-export const app = initializeApp({
-  credential: cert(serviceAccount),
-});
+  const parsed = JSON.parse(raw);
+  if (parsed.private_key) {
+    parsed.private_key = parsed.private_key.replace(/\\n/g, "\n");
+  }
+  return parsed;
+}
+
+const serviceAccount = loadServiceAccount();
+
+export const app =
+  getApps()[0] ||
+  initializeApp({
+    credential: cert(serviceAccount),
+  });
