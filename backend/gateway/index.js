@@ -69,7 +69,15 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok", service: "gateway" });
 });
 
-app.use("/api/auth", createServiceProxy(authServiceUrl, "auth"));
+// app.use("/api/auth", createServiceProxy(authServiceUrl, "auth"));
+app.use(
+  "/api/auth",
+  proxy(authServiceUrl, {
+    proxyReqPathResolver(req) {
+      return req.originalUrl.replace(/^\/api\/auth/, "") || "/";
+    },
+  })
+);
 app.use("/api/chat", protect, proxyWithHeader(chatServiceUrl));
 app.use("/api/agent", protect, proxyWithHeader(agentServiceUrl));
 app.use("/api/billing", protect, proxyWithHeader(billingServiceUrl));
